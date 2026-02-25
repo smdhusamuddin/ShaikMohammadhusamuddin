@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMD. Husamuddin — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #252535;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --gold: #f59e0b;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; cursor: none; }
+  .cursor { width: 12px; height: 12px; background: var(--accent); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; mix-blend-mode: screen; }
+  .cursor-ring { width: 36px; height: 36px; border: 1px solid var(--accent); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; mix-blend-mode: screen; opacity: 0.5; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; opacity: 0.4; }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(124,58,237,0.15) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(0,212,255,0.08) 0%, transparent 50%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(37,37,53,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(37,37,53,0.3) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; position: relative; z-index: 2; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--accent); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 900; line-height: 1.05; color: var(--white); margin-bottom: 20px; }
+  h1 .highlight { color: var(--accent); display: block; }
+  .hero-desc { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 440px; margin-bottom: 40px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .badge { font-family: 'DM Mono', monospace; font-size: 11px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 100px; color: var(--muted); letter-spacing: 1px; background: var(--surface); transition: all 0.3s; }
+  .badge:hover { border-color: var(--accent); color: var(--accent); }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { padding: 14px 28px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: all 0.3s; cursor: none; }
+  .btn-primary { background: var(--accent); color: #000; border: 1px solid var(--accent); }
+  .btn-primary:hover { background: #00b8d9; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,212,255,0.3); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-right { display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 80px 60px 80px 0; }
+  .profile-card { width: 320px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px 32px; text-align: center; position: relative; overflow: hidden; animation: float 5s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .profile-card::before { content: ''; position: absolute; top: -1px; left: 20%; right: 20%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+  .avatar { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--accent2), var(--accent)); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: white; margin: 0 auto 20px; border: 3px solid var(--border); position: relative; }
+  .avatar-ring { position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed var(--accent); animation: spin 10s linear infinite; opacity: 0.5; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .profile-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .profile-role { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 2px; margin-bottom: 24px; }
+  .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 1px; margin-top: 2px; }
+
+  /* Sections */
+  section { padding: 100px 80px; position: relative; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 3rem); font-weight: 700; color: var(--white); margin-bottom: 60px; }
+
+  /* About */
+  .about-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.8; font-size: 1rem; margin-bottom: 16px; }
+  .about-text p strong { color: var(--text); }
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .info-list li { display: flex; gap: 14px; align-items: flex-start; font-size: 0.9rem; }
+  .info-list .label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; min-width: 80px; padding-top: 2px; }
+  .info-list .value { color: var(--text); }
+  .info-list a { color: var(--accent); text-decoration: none; }
+  .info-list a:hover { text-decoration: underline; }
+
+  /* Education */
+  .edu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+  .edu-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .edu-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent2), var(--accent)); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .edu-card:hover::after { transform: scaleX(1); }
+  .edu-icon { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,212,255,0.2)); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 18px; }
+  .edu-level { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .edu-name { font-size: 1.1rem; font-weight: 500; color: var(--white); margin-bottom: 6px; line-height: 1.4; }
+  .edu-sub { font-size: 0.85rem; color: var(--muted); }
+
+  /* Skills */
+  .skills-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; transition: all 0.3s; }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+  .skill-name { font-weight: 500; color: var(--white); margin-bottom: 6px; }
+  .skill-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+  .skill-bar { margin-top: 14px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 2px; }
+
+  /* Certificates */
+  .cert-row { display: flex; flex-direction: column; gap: 16px; }
+  .cert-item { display: flex; align-items: center; gap: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; transition: all 0.3s; }
+  .cert-item:hover { border-color: var(--gold); transform: translateX(6px); }
+  .cert-icon { width: 44px; height: 44px; border-radius: 8px; background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05)); border: 1px solid rgba(245,158,11,0.3); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .cert-info .cert-title { font-weight: 500; color: var(--white); margin-bottom: 4px; }
+  .cert-info .cert-meta { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+  .cert-badge { margin-left: auto; padding: 4px 12px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; font-size: 10px; font-family: 'DM Mono', monospace; color: var(--gold); letter-spacing: 1px; white-space: nowrap; }
+
+  /* Contact */
+  .contact-section { background: var(--bg); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-desc { color: var(--muted); line-height: 1.7; margin-bottom: 40px; font-size: 1rem; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; transition: all 0.3s; cursor: none; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,212,255,0.1); }
+
+  /* Footer */
+  footer { padding: 30px 80px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer .foot-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--muted); }
+  footer .foot-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { animation: fadeInUp 0.7s ease both; }
+  .hero-left > *:nth-child(1){animation-delay:0.1s} .hero-left > *:nth-child(2){animation-delay:0.2s} .hero-left > *:nth-child(3){animation-delay:0.3s} .hero-left > *:nth-child(4){animation-delay:0.4s} .hero-left > *:nth-child(5){animation-delay:0.5s}
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 32px; }
+    section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 10px; text-align: center; padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-left">
+    <div class="tag">Portfolio · 2024</div>
+    <h1>SMD.<span class="highlight">Husamuddin</span></h1>
+    <p class="hero-desc">A passionate student developer with a strong foundation in programming, finance, and game development. Driven by innovation and dedicated to crafting meaningful digital experiences.</p>
+    <div class="hero-badges">
+      <span class="badge">Student</span>
+      <span class="badge">Developer</span>
+      <span class="badge">Finance</span>
+      <span class="badge">Game Dev</span>
+      <span class="badge">C++ · Java</span>
+    </div>
+    <div class="cta-row">
+      <a href="mailto:husamuddinshaik99@gmail.com" class="btn btn-primary">Get In Touch</a>
+      <a href="tel:9032643191" class="btn btn-outline">Call Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="avatar"><div class="avatar-ring"></div>SH</div>
+      <div class="profile-name">SMD. Husamuddin</div>
+      <div class="profile-role">Developer · Student</div>
+      <div style="width:40px;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent));margin:0 auto 20px;border-radius:2px;"></div>
+      <div class="profile-stats">
+        <div class="stat"><div class="stat-num">2</div><div class="stat-label">Certificates</div></div>
+        <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Workshops</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Institutions</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Ambition</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="section-label">About</div>
+  <div class="section-title">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>SMD. Husamuddin</strong>, a dedicated student and aspiring developer currently pursuing my education at Sri Sai Institute of Technology and Science. My journey spans technology, development, and financial interests.</p>
+      <p>My passion lies in <strong>game development</strong> — creating immersive experiences and interactive worlds. Backed by certified expertise in <strong>C++ and Java</strong>, I'm continuously expanding my technical skill set.</p>
+      <p>I've actively participated in workshops across <strong>Andhra Pradesh and Telangana</strong>, networking with peers and staying at the forefront of technological advancements.</p>
+    </div>
+    <ul class="info-list">
+      <li><span class="label">Name</span><span class="value">SMD. Husamuddin</span></li>
+      <li><span class="label">Phone</span><span class="value"><a href="tel:9032643191">+91 9032643191</a></span></li>
+      <li><span class="label">Email</span><span class="value"><a href="mailto:husamuddinshaik99@gmail.com">husamuddinshaik99@gmail.com</a></span></li>
+      <li><span class="label">Focus</span><span class="value">Game Development, Programming</span></li>
+      <li><span class="label">Status</span><span class="value" style="color:var(--accent);">● Open to Opportunities</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Education</div>
+  <div class="section-title">Academic Journey</div>
+  <div class="edu-cards">
+    <div class="edu-card">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-level">Schooling</div>
+      <div class="edu-name">Indian EM High School</div>
+      <div class="edu-sub">Secondary Education — Completed</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">📚</div>
+      <div class="edu-level">Intermediate</div>
+      <div class="edu-name">AP Modal College</div>
+      <div class="edu-sub">Higher Secondary — Completed</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-level">Engineering</div>
+      <div class="edu-name">Sri Sai Institute of Technology and Science</div>
+      <div class="edu-sub">Currently Pursuing — B.Tech</div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section">
+  <div class="section-label">Skills</div>
+  <div class="section-title">Technical Expertise</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <span class="skill-icon">⚙️</span>
+      <div class="skill-name">C++ Programming</div>
+      <div class="skill-desc">Certified in C++ with strong knowledge of OOP, data structures, and algorithms.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">☕</span>
+      <div class="skill-name">Java Development</div>
+      <div class="skill-desc">Certified Java programmer with experience in object-oriented development.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">🎮</span>
+      <div class="skill-name">Game Development</div>
+      <div class="skill-desc">Deep interest and ongoing learning in game design, mechanics, and development pipelines.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">💹</span>
+      <div class="skill-name">Financial Knowledge</div>
+      <div class="skill-desc">Understanding of financial concepts, markets, and analytical thinking.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certificates & Workshops</div>
+  <div class="cert-row">
+    <div class="cert-item">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-info"><div class="cert-title">C++ Programming Language Certificate</div><div class="cert-meta">Programming · Certified</div></div>
+      <div class="cert-badge">Certified</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-info"><div class="cert-title">Java Programming Language Certificate</div><div class="cert-meta">Development · Certified</div></div>
+      <div class="cert-badge">Certified</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🎪</div>
+      <div class="cert-info"><div class="cert-title">Technology Workshop — Andhra Pradesh</div><div class="cert-meta">Workshop · Attended</div></div>
+      <div class="cert-badge">Attended</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🎪</div>
+      <div class="cert-info"><div class="cert-title">Technology Workshop — Telangana</div><div class="cert-meta">Workshop · Attended</div></div>
+      <div class="cert-badge">Attended</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="section-label" style="justify-content:center;">Contact</div>
+  <div class="section-title" style="margin-bottom:20px;">Let's Connect</div>
+  <div class="contact-inner">
+    <p class="contact-desc">I'm always open to collaborating on exciting projects, discussing opportunities, or simply connecting with like-minded individuals in tech and game development.</p>
+    <div class="contact-links">
+      <a href="mailto:husamuddinshaik99@gmail.com" class="contact-link"><span>✉</span> husamuddinshaik99@gmail.com</a>
+      <a href="tel:9032643191" class="contact-link"><span>📞</span> +91 9032643191</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-name">SMD. Husamuddin</div>
+  <div class="foot-copy">© 2024 · All Rights Reserved</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('ring');
+  let rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    cursor.style.transform = `translate(${e.clientX - 6}px, ${e.clientY - 6}px)`;
+    setTimeout(() => {
+      ring.style.transform = `translate(${e.clientX - 18}px, ${e.clientY - 18}px)`;
+    }, 60);
+  });
+</script>
+</body>
+</html>
